@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrowthFlow Partners | Gestão financeira para clínicas</title>
+  <meta name="description" content="Nosso time financeiro monta e roda a rotina financeira da sua clínica, mostrando para onde o lucro está indo e como trazê-lo de volta.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/lenis.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/cfo.css">
+  <link rel="stylesheet" href="assets/tema-azul.css">
+</head>
+<body>
+<!-- Todos os CTAs levam ao formulario do hero (#contact). Apos o envio,
+     o lead vai para o webhook n8n e e redirecionado para a agenda. -->
+<header class="site">
+  <div class="wrap">
+   <div class="header-pill">
+    <a href="#top" class="logo">
+      <img class="logo-img" src="assets/logo-gflow.png" alt="GrowthFlow Partners" width="1775" height="355" />
+    </a>
+    <nav class="primary" aria-label="Principal">
+      <a href="#para-quem">Para quem é</a>
+      <a href="#o-que-fazemos">O que fazemos</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#sobre">Quem somos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Organizar minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Organizar minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu">
+        <span></span>
+      </button>
+    </div>
+   </div>
+   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#para-quem">Para quem é</a>
+    <a href="#o-que-fazemos">O que fazemos</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#sobre">Quem somos</a>
+    <a href="#faq">Dúvidas</a>
+    <a class="mobile-nav-cta" href="#contact" data-form-jump>Quero organizar minha clínica</a>
+  </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero is-first">
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <div class="hero-badge eyebrow">Gestão financeira para clínicas</div>
+          <h1>
+            Rotina financeira perfeita para maximizar
+            <span class="bold-part">o lucro na sua clínica.</span>
+          </h1>
+          <p class="hero-lede">Sua clínica fatura bem e mesmo assim sobra pouco no fim do mês. Nosso time financeiro monta e roda a rotina financeira da sua clínica, mostrando para onde o lucro está indo e como trazê-lo de volta.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-ghost" href="#o-que-fazemos"><span class="btn-label">Ver como funciona</span><span class="btn-hover" aria-hidden="true"><span>Ver como funciona</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="assets/clientes-gflow/hero-ata-cleaning.png" alt="" width="46" height="46">
+              <img src="assets/clientes-gflow/hero-vital-life.png" alt="" width="46" height="46">
+              <img src="assets/clientes-gflow/hero-favero-dental.png" alt="" width="46" height="46">
+            </div>
+            <p><strong>+300 clínicas</strong> já usam esse método na prática</p>
+          </div>
+        </div>
+
+        <!-- Formulario de lead (mesmo fluxo do site GFlow v2): vive no hero,
+             visivel sem rolagem. O id #contact e o destino de todos os CTAs. -->
+        <div class="hero-form" id="contact">
+          <div class="lead-form-card">
+            <div class="lf-head">
+              <div class="eyebrow">Organize as finanças da sua clínica</div>
+              <p>Conversa de 30 minutos, sem preparo. Se não formos a escolha certa, a gente te fala.</p>
+            </div>
+            <!-- data-endpoint: webhook n8n de producao da GFlow. Os nomes dos campos
+                 (name, email, company, phone, revenue) sao os mesmos do site v2,
+                 para o workflow aceitar o lead sem ajuste. "source" identifica
+                 que o lead veio desta pagina. -->
+            <form class="lead-form" id="leadForm" action="#" method="post"
+                  data-endpoint="https://n8n.widencreative.com/webhook/fc1dbb2e-523c-46e2-97a5-20e3976ae2b1"
+                  data-redirect="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2ZJ-9XUX0xnZsaLOWJLjMzE6iUz-YSPBt7_QBthU5EaSvK13VamRsVpIcA7kw7q-6Zlz9ZiROI">
+              <!-- Honeypot anti-bot: fica fora da tela, humanos nunca preenchem. -->
+              <div class="lf-hp" aria-hidden="true">
+                <label for="lf-website">Website</label>
+                <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <input type="hidden" name="source" value="lp-clinicas">
+              <div class="lf-grid">
+                <div class="lf-field">
+                  <label for="lf-name">Nome</label>
+                  <input id="lf-name" name="name" type="text" autocomplete="name" required placeholder="Seu nome completo">
+                </div>
+                <div class="lf-field">
+                  <label for="lf-email">E-mail</label>
+                  <input id="lf-email" name="email" type="email" autocomplete="email" required placeholder="voce@clinica.com.br">
+                </div>
+                <div class="lf-field">
+                  <label for="lf-company">Nome da clínica</label>
+                  <input id="lf-company" name="company" type="text" autocomplete="organization" required placeholder="Clínica Exemplo">
+                </div>
+                <div class="lf-field">
+                  <label for="lf-phone">Telefone</label>
+                  <input id="lf-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999">
+                </div>
+                <div class="lf-field">
+                  <label for="lf-profile">Você é</label>
+                  <select id="lf-profile" name="profile" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="Dentista">Dentista</option>
+                    <option value="Médico">Médico</option>
+                    <option value="Gestor de clínica">Gestor de clínica</option>
+                    <option value="Outras áreas da saúde">Outras áreas da saúde</option>
+                    <option value="Não sou da área da saúde">Não sou da área da saúde</option>
+                  </select>
+                </div>
+                <div class="lf-field">
+                  <label for="lf-instagram">Instagram da clínica</label>
+                  <input id="lf-instagram" name="instagram" type="text" autocomplete="off" required placeholder="@suaclinica">
+                </div>
+                <div class="lf-field lf-field-full">
+                  <label for="lf-revenue">Faturamento mensal</label>
+                  <select id="lf-revenue" name="revenue" required>
+                    <option value="" disabled selected>Selecione uma faixa</option>
+                    <option value="Até R$ 100 mil/mês">Até R$ 100 mil por mês</option>
+                    <option value="R$ 100 mil a R$ 300 mil/mês">De R$ 100 mil a R$ 300 mil por mês</option>
+                    <option value="R$ 300 mil a R$ 1 milhão/mês">De R$ 300 mil a R$ 1 milhão por mês</option>
+                    <option value="Acima de R$ 1 milhão/mês">Acima de R$ 1 milhão por mês</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary lf-submit" type="submit"><span class="btn-label">Quero organizar minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero organizar minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></button>
+            </form>
+            <div class="lf-success" id="leadFormSuccess" role="status" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <h3>Obrigado, recebemos seus dados.</h3>
+              <p>Estamos te levando para a agenda para você escolher um horário. <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2ZJ-9XUX0xnZsaLOWJLjMzE6iUz-YSPBt7_QBthU5EaSvK13VamRsVpIcA7kw7q-6Zlz9ZiROI" target="_blank" rel="noopener">Abra aqui</a> se nada acontecer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="hero-strip-item">
+          <div class="eyebrow">Quem cuida</div>
+          <p>Time financeiro dedicado à sua clínica.</p>
+        </div>
+        <div class="hero-strip-item">
+          <div class="eyebrow">O que você recebe</div>
+          <p>Números sempre atualizados para decidir.</p>
+        </div>
+        <div class="hero-strip-item">
+          <div class="eyebrow">Como começa</div>
+          <p>Leva menos de 1 minuto para se inscrever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 PARA QUEM É -->
+  <section id="para-quem">
+    <a class="section-arrow" href="#para-quem" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Se você toma decisões financeiras dentro de uma clínica, montamos a rotina para o seu cenário.</h2>
+      </div>
+
+      <div class="backoffice-grid is-three reveal">
+        <div class="bo-item"><span class="bo-glow" aria-hidden="true"></span><div class="bo-body">
+          <span class="section-index">01</span>
+          <h3>Médicos</h3>
+          <p>Agenda cheia, faturamento alto e a sensação de que o dinheiro some antes do fim do mês.</p>
+        </div></div>
+        <div class="bo-item"><span class="bo-glow" aria-hidden="true"></span><div class="bo-body">
+          <span class="section-index">02</span>
+          <h3>Gestores de clínica</h3>
+          <p>Planilhas espalhadas, relatórios do contador que chegam tarde e decisões tomadas no escuro.</p>
+        </div></div>
+        <div class="bo-item"><span class="bo-glow" aria-hidden="true"></span><div class="bo-body">
+          <span class="section-index">03</span>
+          <h3>Quem quer escalar</h3>
+          <p>Vai abrir sala, contratar ou expandir e precisa saber se o caixa sustenta o próximo passo.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 O QUE FAZEMOS -->
+  <section id="o-que-fazemos">
+    <a class="section-arrow" href="#o-que-fazemos" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2>O que fazemos na sua clínica.</h2>
+          <p class="head-sub">Nada de teoria solta. Nosso time monta e executa a rotina com você, todo mês.</p>
+        </div>
+      </div>
+
+      <div class="phases">
+        <div class="phase reveal">
+          <div class="phase-num">01</div>
+          <div class="phase-main"><h3>Mapeamos os custos reais da clínica</h3></div>
+          <div class="phase-body"><p>Enxergamos cada custo fixo, variável e invisível que está comendo o seu lucro todo mês.</p></div>
+        </div>
+        <div class="phase reveal">
+          <div class="phase-num">02</div>
+          <div class="phase-main"><h3>Apuramos a margem verdadeira por procedimento</h3></div>
+          <div class="phase-body"><p>Mostramos quais procedimentos realmente dão lucro e quais estão sendo bancados pelos outros.</p></div>
+        </div>
+        <div class="phase reveal">
+          <div class="phase-num">03</div>
+          <div class="phase-main"><h3>Ajudamos a definir preço com meta de lucro</h3></div>
+          <div class="phase-body"><p>A lógica de precificação que parte do lucro que você quer, e não do que o concorrente cobra.</p></div>
+        </div>
+        <div class="phase reveal">
+          <div class="phase-num">04</div>
+          <div class="phase-main"><h3>Rodamos a rotina semanal e mensal</h3></div>
+          <div class="phase-body"><p>Conciliação, fechamento e relatórios no calendário certo, mantendo o caixa sob controle o ano inteiro.</p></div>
+        </div>
+        <div class="phase reveal">
+          <div class="phase-num">05</div>
+          <div class="phase-main"><h3>Entregamos os indicadores certos</h3></div>
+          <div class="phase-body"><p>Os números que você precisa olhar para contratar, investir e crescer sem apostar no achismo.</p></div>
+        </div>
+      </div>
+
+      <div class="phases-cta reveal">
+        <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero essa rotina na minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero essa rotina na minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 A ROTINA EM 4 PASSOS -->
+  <section id="metodo" class="dark-band">
+    <a class="section-arrow" href="#metodo" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2>A rotina em 4 passos.</h2>
+          <p class="head-sub">O mesmo ciclo que aplicamos em todas as clínicas atendidas.</p>
+        </div>
+      </div>
+
+      <div class="cycle-grid reveal">
+        <div class="cycle-step">
+          <span class="section-index">01</span>
+          <h3>Registrar</h3>
+          <p>Toda entrada e saída no lugar certo, sem depender da memória.</p>
+        </div>
+        <div class="cycle-step">
+          <span class="section-index">02</span>
+          <h3>Apurar</h3>
+          <p>Fechamento mensal com margem real por procedimento e por profissional.</p>
+        </div>
+        <div class="cycle-step">
+          <span class="section-index">03</span>
+          <h3>Analisar</h3>
+          <p>Comparar o mês com a meta e identificar onde o lucro vazou.</p>
+        </div>
+        <div class="cycle-step">
+          <span class="section-index">04</span>
+          <h3>Decidir</h3>
+          <p>Ajustar preço, custo e agenda antes que o problema vire prejuízo.</p>
+        </div>
+      </div>
+      <p class="cycle-loop reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>E o ciclo recomeça todo mês.</p>
+    </div>
+  </section>
+
+  <!-- 04 RESULTADOS -->
+  <section id="resultados">
+    <a class="section-arrow" href="#resultados" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Quem já aplicou o método.</h2>
+      </div>
+
+      <div class="stats-grid reveal" data-count-group>
+        <div class="stat">
+          <span class="num" aria-label="Mais de 300"><em>+</em><span data-count="300">300</span></span>
+          <span class="lbl">Clínicas atendidas</span>
+        </div>
+        <div class="stat">
+          <span class="num" aria-label="30%"><span data-count="30">30</span><em>%</em></span>
+          <span class="lbl">Aumento médio de margem</span>
+        </div>
+        <div class="stat">
+          <span class="num" aria-label="60 a 90"><span data-count="60">60</span><em> a </em><span data-count="90">90</span></span>
+          <span class="lbl">Dias para ver no caixa</span>
+        </div>
+      </div>
+
+      <div class="testi-head reveal">
+        <div class="testi-title"><h3>O que nossos clientes dizem</h3><a class="testi-rating" href="https://share.google/BRw43Sa09O4zFNmpF" target="_blank" rel="noopener" aria-label="Nota 5,0 de 5 em 6 avaliações no Google. Abrir o perfil no Google"><strong>5,0</strong><span class="testi-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><span>6 avaliações no Google</span></a></div>
+        <div class="testi-nav">
+          <button type="button" id="testiPrev" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+          <button type="button" id="testiNext" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="testi-track reveal" id="testiTrack" tabindex="0" aria-label="Depoimentos de clientes">
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"A Pratt Ltd teve uma experiência excelente trabalhando com a GrowthFlow Partners. A equipe é profissional, competente e entende de verdade os desafios financeiros de administrar e fazer um negócio crescer."</blockquote>
+          <figcaption class="testi-who"><img class="testi-avatar" src="assets/reviewers/tarsis-pedroso.png" alt="" width="40" height="40" loading="lazy"><span><strong>Tarsis Pedroso</strong><span>Pratt Ltd · set. 2026</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"Trabalhar com o Sam, da GrowthFlow, tem sido ótimo. Ele é profissional, organizado, prestativo e sempre deixa tudo fácil de entender. Recomendo muito!"</blockquote>
+          <figcaption class="testi-who"><img class="testi-avatar" src="assets/reviewers/fc-flair-futsal.png" alt="" width="40" height="40" loading="lazy"><span><strong>FC Flair Futsal</strong><span>Avaliação no Google · set. 2026</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"Uma abordagem muito profissional e objetiva para serviços de CFO terceirizado. Recomendo muito!"</blockquote>
+          <figcaption class="testi-who"><img class="testi-avatar" src="assets/reviewers/thor-haaland.png" alt="" width="40" height="40" loading="lazy"><span><strong>Thor Haaland</strong><span>Avaliação no Google · set. 2026</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"Trabalho com o Sam e a GrowthFlow há anos, e eles sempre foram muito dedicados e entregam muito valor."</blockquote>
+          <figcaption class="testi-who"><img class="testi-avatar" src="assets/reviewers/marcos-araujo.png" alt="" width="40" height="40" loading="lazy"><span><strong>Marcos Araujo</strong><span>Avaliação no Google · set. 2026</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"A GrowthFlow me ajudou muito a organizar todos os meus números e a realinhar nossa visão financeira. Recomendo muito!"</blockquote>
+          <figcaption class="testi-who"><img class="testi-avatar" src="assets/reviewers/vital-raphael-araujo.png" alt="" width="40" height="40" loading="lazy"><span><strong>Vital Raphael Araujo</strong><span>Avaliação no Google · set. 2026</span></span></figcaption>
+        </figure>
+      </div>
+
+      <div class="logo-marquee-label eyebrow reveal">Algumas das empresas atendidas</div>
+      <div class="logo-marquee is-brands reveal">
+        <div class="logo-row">
+          <img class="logo-fa-livestock" src="assets/clientes-gflow/fa-livestock.png" alt="FA Livestock" width="370" height="240" loading="lazy">
+          <img class="logo-favero-dental" src="assets/clientes-gflow/favero-dental.png" alt="Favero Dental" width="188" height="240" loading="lazy">
+          <img class="logo-investortech-ventures" src="assets/clientes-gflow/investortech-ventures.png" alt="InvestorTech Ventures" width="1174" height="240" loading="lazy">
+          <img class="logo-ata-cleaning" src="assets/clientes-gflow/ata-cleaning.png" alt="ATA Cleaning Services" width="396" height="240" loading="lazy">
+          <img class="logo-fc-flair" src="assets/clientes-gflow/fc-flair.png" alt="FC Flair" width="184" height="240" loading="lazy">
+          <img class="logo-vital-life" src="assets/clientes-gflow/vital-life.png" alt="Vital Life" width="590" height="240" loading="lazy">
+          <img class="logo-al-construction" src="assets/clientes-gflow/al-construction.png" alt="AL Construction" width="328" height="240" loading="lazy">
+          <!-- Copias para o loop continuo da faixa -->
+          <img class="logo-fa-livestock" src="assets/clientes-gflow/fa-livestock.png" alt="" aria-hidden="true" width="370" height="240" loading="lazy">
+          <img class="logo-favero-dental" src="assets/clientes-gflow/favero-dental.png" alt="" aria-hidden="true" width="188" height="240" loading="lazy">
+          <img class="logo-investortech-ventures" src="assets/clientes-gflow/investortech-ventures.png" alt="" aria-hidden="true" width="1174" height="240" loading="lazy">
+          <img class="logo-ata-cleaning" src="assets/clientes-gflow/ata-cleaning.png" alt="" aria-hidden="true" width="396" height="240" loading="lazy">
+          <img class="logo-fc-flair" src="assets/clientes-gflow/fc-flair.png" alt="" aria-hidden="true" width="184" height="240" loading="lazy">
+          <img class="logo-vital-life" src="assets/clientes-gflow/vital-life.png" alt="" aria-hidden="true" width="590" height="240" loading="lazy">
+          <img class="logo-al-construction" src="assets/clientes-gflow/al-construction.png" alt="" aria-hidden="true" width="328" height="240" loading="lazy">
+          <img class="logo-fa-livestock" src="assets/clientes-gflow/fa-livestock.png" alt="" aria-hidden="true" width="370" height="240" loading="lazy">
+          <img class="logo-favero-dental" src="assets/clientes-gflow/favero-dental.png" alt="" aria-hidden="true" width="188" height="240" loading="lazy">
+          <img class="logo-investortech-ventures" src="assets/clientes-gflow/investortech-ventures.png" alt="" aria-hidden="true" width="1174" height="240" loading="lazy">
+          <img class="logo-ata-cleaning" src="assets/clientes-gflow/ata-cleaning.png" alt="" aria-hidden="true" width="396" height="240" loading="lazy">
+          <img class="logo-fc-flair" src="assets/clientes-gflow/fc-flair.png" alt="" aria-hidden="true" width="184" height="240" loading="lazy">
+          <img class="logo-vital-life" src="assets/clientes-gflow/vital-life.png" alt="" aria-hidden="true" width="590" height="240" loading="lazy">
+          <img class="logo-al-construction" src="assets/clientes-gflow/al-construction.png" alt="" aria-hidden="true" width="328" height="240" loading="lazy">
+          <img class="logo-fa-livestock" src="assets/clientes-gflow/fa-livestock.png" alt="" aria-hidden="true" width="370" height="240" loading="lazy">
+          <img class="logo-favero-dental" src="assets/clientes-gflow/favero-dental.png" alt="" aria-hidden="true" width="188" height="240" loading="lazy">
+          <img class="logo-investortech-ventures" src="assets/clientes-gflow/investortech-ventures.png" alt="" aria-hidden="true" width="1174" height="240" loading="lazy">
+          <img class="logo-ata-cleaning" src="assets/clientes-gflow/ata-cleaning.png" alt="" aria-hidden="true" width="396" height="240" loading="lazy">
+          <img class="logo-fc-flair" src="assets/clientes-gflow/fc-flair.png" alt="" aria-hidden="true" width="184" height="240" loading="lazy">
+          <img class="logo-vital-life" src="assets/clientes-gflow/vital-life.png" alt="" aria-hidden="true" width="590" height="240" loading="lazy">
+          <img class="logo-al-construction" src="assets/clientes-gflow/al-construction.png" alt="" aria-hidden="true" width="328" height="240" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 QUEM ESTÁ POR TRÁS -->
+  <section id="sobre">
+    <a class="section-arrow" href="#sobre" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+
+      <div class="about-grid reveal">
+        <div class="about-portrait is-photo">
+          <img src="assets/fundador.jpg" alt="Sam Viana, fundador" width="900" height="1600" loading="lazy">
+          <div class="cap">
+            <div class="name">Sam Viana</div>
+            <div class="role">Fundador e Diretor Financeiro Interino</div>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <h2>Sam Viana, o CFO que conhece os dois lados da mesa.</h2>
+          <p class="about-lede">Começou no setor financeiro institucional e de private equity, com análise de investimentos, tesouraria, projeções e alocação de capital, e depois migrou para a operação de empresas, onde as decisões financeiras precisavam virar execução.</p>
+          <p>Com o tempo, a experiência se expandiu para startups, indústria, construção civil, saúde, serviços profissionais e organizações esportivas. Setores diferentes, com os mesmos desafios: caixa no crescimento, margem, disciplina financeira e decisões de investimento.</p>
+          <p>Hoje, à frente da GFlow, reúne as duas perspectivas, de investidor e de operador, para ajudar donos e gestores a entender o que está acontecendo no negócio, antecipar o que vem e decidir melhor sobre crescimento, capital e lucratividade.</p>
+
+          <div class="founder-stats">
+            <div><strong>20 anos</strong><span>Finanças e operações</span></div>
+            <div><strong>PE + gestão</strong><span>Investidor e operador</span></div>
+          </div>
+
+          <blockquote class="founder-quote">"Independentemente do setor em que você atua, no fim das contas, você está administrando um negócio. Suas chances de sucesso aumentam quando você o encara como tal."</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 COMO FUNCIONA -->
+  <section id="como-funciona">
+    <a class="section-arrow" href="#como-funciona" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Da inscrição aos números no lugar.</h2>
+      </div>
+
+      <ol class="steps-strip reveal">
+        <li><span class="section-index">01</span><h3>Inscrição</h3><p>Você responde o formulário em menos de 1 minuto.</p></li>
+        <li><span class="section-index">02</span><h3>Conversa</h3><p>Você escolhe um horário na agenda e conversa 30 minutos com nosso time.</p></li>
+        <li><span class="section-index">03</span><h3>Estruturação</h3><p>Organizamos números, contas e rotinas da clínica.</p></li>
+        <li><span class="section-index">04</span><h3>Acompanhamento</h3><p>Números sempre atualizados para você decidir.</p></li>
+      </ol>
+
+      <div class="steps-cta reveal">
+        <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero organizar minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero organizar minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+        <p>Após a inscrição você escolhe na agenda o melhor horário para conversar com o time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 FAQ -->
+  <section id="faq">
+    <a class="section-arrow" href="#faq" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">
+          <h2>Tire suas dúvidas antes de agendar.</h2>
+          <p class="head-sub">Não encontrou sua pergunta? Ela pode ser feita na conversa de 30 minutos com o time.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Vocês substituem o contador?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
+            <p>Não. Cuidamos da gestão financeira do dia a dia; o contador segue com a parte fiscal. Não emitimos notas e não movimentamos contas bancárias.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso ser dono da clínica?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
+            <p>Não. Atendemos donos, sócios e gestores responsáveis pelas decisões financeiras da clínica.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como começa?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
+            <p>Você preenche o formulário e escolhe um horário na agenda. Na conversa, o time entende o cenário da sua clínica.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quanto tempo leva para ver os números organizados?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
+            <p>Depende do volume e da organização atual, mas desde o primeiro mês você já passa a ver os números da clínica no lugar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Atendem clínicas de qualquer cidade?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
+            <p>Sim. O trabalho é feito de forma remota, com o time dedicado acompanhando a sua clínica.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CTA FINAL -->
+  <section id="comecar" class="final-section">
+    <a class="section-arrow" href="#comecar" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="terms-grid reveal">
+        <h2>Sua clínica pode continuar no achismo <em>ou passar a operar por números.</em></h2>
+        <div class="final-copy">
+          <p>Cada mês sem rotina financeira é margem que não volta. Fale com nosso time e coloque a rotina para rodar na sua clínica.</p>
+          <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero organizar minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero organizar minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+          <ul class="final-checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Inscrição em menos de 1 minuto</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conversa de 30 minutos, sem preparo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site" id="footer">
+  <div class="wrap footer-inner">
+    <a href="#top" class="logo footer-logo">
+      <img class="logo-img" src="assets/logo-gflow.png" alt="GrowthFlow Partners" width="1775" height="355" />
+    </a>
+    <p class="footer-tagline">Gestão financeira para clínicas e consultórios</p>
+    <nav class="footer-nav" aria-label="Rodapé">
+      <a href="#para-quem">Para quem é</a>
+      <a href="#o-que-fazemos">O que fazemos</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#sobre">Quem somos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <div class="footer-legal">
+        <p>© 2026 GrowthFlow Partners. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/lenis.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
