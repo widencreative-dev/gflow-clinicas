@@ -565,3 +565,80 @@ img, video, svg{ max-width:100%; }
 @media (max-width:640px){
   .wrap{ padding-left:20px; padding-right:20px; }
 }
+
+/* ======================================================================
+   Lucro Clinico
+   ====================================================================== */
+
+/* Marca em texto, ate chegar o arquivo de logo da Lucro Clinico */
+.logo-word{
+  font-family:var(--font-display); font-weight:700; font-size:22px; letter-spacing:-0.03em;
+  color:var(--brand); white-space:nowrap; line-height:1;
+}
+.logo-word b{ font-weight:800; color:var(--clinic); }
+footer.site .logo-word{ font-size:28px; color:#fff; }
+footer.site .logo-word b{ color:var(--signal); }
+@media (max-width:600px){ .logo-word{ font-size:19px; } }
+
+/* Titulo do formulario do hero */
+.lf-title{
+  font-family:var(--font-display); font-weight:700; letter-spacing:-0.02em;
+  font-size:clamp(19px,1.7vw,22px); line-height:1.2; color:var(--ink);
+}
+@media (max-width:600px){ .lf-title{ font-size:17px; } }
+
+/* Servicos: dois planos lado a lado */
+.plans-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(14px,2vw,24px); }
+.plan-card{
+  display:flex; flex-direction:column;
+  padding:clamp(26px,3vw,40px);
+  border:1px solid var(--line-strong); border-radius:24px;
+  background:#fff;
+}
+.plan-card.is-featured{
+  background:linear-gradient(160deg, #0A1233 0%, oklch(25% .09 265) 100%);
+  border-color:transparent; color:#fff;
+  --ink:#fff; --ink-soft:oklch(85% .03 260); --line:oklch(100% 0 0 / 16%);
+}
+.plan-card .section-index{ color:var(--clinic); font-weight:700; }
+.plan-card.is-featured .section-index{ color:var(--signal); }
+.plan-card h3{ margin-top:14px; font-size:clamp(26px,2.8vw,34px); font-weight:700; letter-spacing:-0.02em; line-height:1.1; color:var(--ink); }
+.plan-tagline{ margin-top:10px; font-size:17px; line-height:1.5; color:var(--ink-soft); }
+.plan-price{ margin-top:16px; font-size:15px; color:var(--ink-soft); }
+.plan-price strong{ font-size:24px; color:var(--ink); }
+.plan-list{ list-style:none; margin:24px 0 32px; padding:20px 0 0; border-top:1px solid var(--line); display:grid; gap:12px; }
+.plan-list li{ display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:var(--ink); }
+.plan-list svg{ width:18px; height:18px; margin-top:3px; flex:none; color:var(--clinic); }
+.plan-card.is-featured .plan-list svg{ color:var(--signal); }
+.plan-btn{ margin-top:auto; align-self:flex-start; }
+.plan-card.is-featured .plan-btn{ --btn-bg:var(--signal); --btn-fg:var(--brand); --btn-border:var(--signal); --btn-hover-fg:var(--brand); }
+@media (max-width:860px){ .plans-grid{ grid-template-columns:1fr; } }
+@media (max-width:540px){ .plan-btn{ align-self:stretch; justify-content:center; } }
+
+/* Metodo e Como comecar com 3 etapas */
+.cycle-grid.is-three, .steps-strip.is-three{ grid-template-columns:repeat(3,1fr); }
+.cycle-grid.is-three .cycle-step p{ max-width:30ch; }
+.steps-strip.is-three p{ max-width:30ch; }
+@media (max-width:900px){
+  .cycle-grid.is-three{ grid-template-columns:1fr; row-gap:8px; }
+  .steps-strip.is-three{ grid-template-columns:1fr; }
+  .steps-strip.is-three li, .steps-strip.is-three li:nth-child(2n){ border-right:none; padding-left:0; }
+  .steps-strip.is-three li:last-child{ border-bottom:none; }
+}
+
+/* O que muda na sua clinica */
+.change-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(12px,1.6vw,20px); }
+.change-grid li{
+  display:flex; align-items:flex-start; gap:14px;
+  padding:clamp(22px,2.4vw,30px);
+  background:#fff; border:1px solid var(--tint-line); border-radius:20px;
+  font-family:var(--font-display); font-size:clamp(18px,1.8vw,22px); font-weight:600; line-height:1.35; letter-spacing:-0.01em; color:var(--ink);
+}
+.change-grid svg{
+  width:32px; height:32px; padding:7px; flex:none; margin-top:-2px;
+  border-radius:50%; background:var(--clinic); color:#fff;
+}
+@media (max-width:700px){ .change-grid{ grid-template-columns:1fr; } }
+
+/* Rotulo "Qual sua funcao na clinica?" quebra em 2 linhas: alinha os campos pela base */
+.lf-grid{ align-items:end; }
