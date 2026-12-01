@@ -642,3 +642,22 @@ footer.site .logo-word b{ color:var(--signal); }
 
 /* Rotulo "Qual sua funcao na clinica?" quebra em 2 linhas: alinha os campos pela base */
 .lf-grid{ align-items:end; }
+
+/* Titulo do hero: uma frase por linha. No desktop a fonte acompanha a largura
+   da coluna (cqi) para a frase mais longa caber sem quebrar. */
+.hero h1, .hero h1 .h1-line, .hero h1 .bold-part{ text-wrap:wrap; }
+.hero h1 .h1-line, .hero h1 .bold-part{ display:block; }
+@media (min-width:1025px){
+  .hero-copy{ container-type:inline-size; }
+  .hero h1{ max-width:none; font-size:min(58px, 7.4vh, 7.3cqi); }
+  .hero h1 .h1-line, .hero h1 .bold-part{ white-space:nowrap; }
+}
+
+/* O CTA do cabecalho ficou mais longo: abaixo de 1180px os links nao cabem
+   na capsula e passam para o menu, como no tablet. */
+@media (max-width:1180px){
+  .header-pill{ display:flex; justify-content:space-between; }
+  nav.primary{ display:none; }
+  .menu-btn{ display:flex; }
+}
+nav.primary a{ white-space:nowrap; }
