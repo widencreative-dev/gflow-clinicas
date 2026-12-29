@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="assets/tema-azul.css">
 </head>
 <body>
-<!-- Todos os CTAs levam ao formulario do hero (#contact). Apos o envio,
-     o lead vai para o webhook n8n e e redirecionado para a agenda. -->
+<!-- Todos os CTAs levam ao formulario do hero (#contact). Ao enviar, o
+     formulario abre o WhatsApp da Lucro Clinico com os dados ja escritos. -->
 <header class="site">
   <div class="wrap">
    <div class="header-pill">
@@ -75,19 +75,15 @@
               <h2 class="lf-title">Descubra quanto sua clínica realmente lucra</h2>
               <p>Sessão estratégica gratuita, sem precisar preparar nada. Atendemos no máximo 3 clínicas novas por mês.</p>
             </div>
-            <!-- data-endpoint: webhook n8n de producao da GFlow. Formulario reduzido a
-                 4 campos (name, phone, profile, revenue); email e company nao vao mais,
-                 conferir se o workflow do n8n aceita o lead sem eles. "source"
-                 identifica que o lead veio desta pagina. -->
+            <!-- Sem webhook: ao enviar, o app.js monta uma mensagem com os 4 campos e
+                 abre o WhatsApp do numero em data-whatsapp (so digitos, com DDI). -->
             <form class="lead-form" id="leadForm" action="#" method="post"
-                  data-endpoint="https://n8n.widencreative.com/webhook/fc1dbb2e-523c-46e2-97a5-20e3976ae2b1"
-                  data-redirect="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2ZJ-9XUX0xnZsaLOWJLjMzE6iUz-YSPBt7_QBthU5EaSvK13VamRsVpIcA7kw7q-6Zlz9ZiROI">
+                  data-whatsapp="18572443689">
               <!-- Honeypot anti-bot: fica fora da tela, humanos nunca preenchem. -->
               <div class="lf-hp" aria-hidden="true">
                 <label for="lf-website">Website</label>
                 <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <input type="hidden" name="source" value="lp-clinicas">
               <div class="lf-grid">
                 <div class="lf-field">
                   <label for="lf-name">Nome</label>
@@ -123,8 +119,8 @@
             </form>
             <div class="lf-success" id="leadFormSuccess" role="status" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <h3>Obrigado, recebemos seus dados.</h3>
-              <p>Estamos te levando para a agenda para você escolher um horário. <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2ZJ-9XUX0xnZsaLOWJLjMzE6iUz-YSPBt7_QBthU5EaSvK13VamRsVpIcA7kw7q-6Zlz9ZiROI" target="_blank" rel="noopener">Abra aqui</a> se nada acontecer.</p>
+              <h3>Falta só enviar a mensagem.</h3>
+              <p>Abrimos o WhatsApp com seus dados já escritos. É só tocar em enviar. <a id="leadFormWa" href="https://wa.me/18572443689" target="_blank" rel="noopener">Abra aqui</a> se o WhatsApp não abriu.</p>
             </div>
           </div>
         </div>
@@ -406,7 +402,7 @@
           </details>
           <details class="faq-item">
             <summary>Como começa?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
-            <p>Você preenche o formulário e reserva um horário. Antes de confirmar, analisamos se a sua clínica se encaixa. Como atendemos no máximo 3 clínicas novas por mês, quando as vagas acabam você entra na lista de espera.</p>
+            <p>Você preenche o formulário e envia seus dados pelo WhatsApp. Antes de confirmar a sessão, analisamos se a sua clínica se encaixa. Como atendemos no máximo 3 clínicas novas por mês, quando as vagas acabam você entra na lista de espera.</p>
           </details>
           <details class="faq-item">
             <summary>Quanto tempo leva para ver os números organizados?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>

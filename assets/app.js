@@ -105,31 +105,27 @@
     }
   })();
 
-  // Formulario de lead do hero (mesmo fluxo do site GFlow v2)
+  // Formulario de lead do hero: sem webhook. Monta a mensagem com os campos
+  // e abre o WhatsApp da Lucro Clinico (numero em data-whatsapp no <form>).
   (function(){
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var leadForm = document.getElementById('leadForm');
     if(leadForm){
       var leadSuccess = document.getElementById('leadFormSuccess');
-      var leadEndpoint = leadForm.getAttribute('data-endpoint');
-      var leadRedirect = leadForm.getAttribute('data-redirect');
+      var leadWaLink = document.getElementById('leadFormWa');
+      var waNumber = (leadForm.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
 
-      // Grava o lead pelo webhook n8n. 'no-cors' evita o preflight (o FormData vai
-      // como multipart, que o Webhook do n8n parseia direto); a resposta fica opaca.
-      // 'keepalive' mantem o POST vivo apos o redirecionamento para a agenda.
-      function leadSend(){
-        if(!leadEndpoint) return;
-        try {
-          fetch(leadEndpoint, { method:'POST', body:new FormData(leadForm), mode:'no-cors', keepalive:true }).catch(function(){});
-        } catch(err){ /* navegador antigo sem fetch */ }
-      }
+      function field(name){ return (leadForm.elements[name].value || '').trim(); }
 
-      // Mostra o agradecimento e leva o lead para a agenda.
-      function leadDone(){
-        leadForm.hidden = true;
-        leadSuccess.hidden = false;
-        if(!leadRedirect) return;
-        setTimeout(function(){ window.location.href = leadRedirect; }, 1200);
+      function leadMessage(){
+        return [
+          'Olá! Quero agendar a sessão estratégica gratuita da Lucro Clínico.',
+          '',
+          '*Nome:* ' + field('name'),
+          '*WhatsApp:* ' + field('phone'),
+          '*Cargo na clínica:* ' + field('profile'),
+          '*Faturamento mensal:* ' + field('revenue')
+        ].join('\n');
       }
 
       leadForm.addEventListener('submit', function(e){
@@ -137,14 +133,25 @@
         leadForm.classList.add('is-validated');
         if(!leadForm.checkValidity()) return;
         e.preventDefault();
-        leadSend();
-        // Conversao para o GTM (sem dados pessoais). Bot com honeypot cheio nao conta.
+        // Bot com honeypot cheio: nao abre nada.
         var hp = document.getElementById('lf-website');
-        if(!(hp && hp.value)){
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event:'generate_lead', form_id:'leadForm', revenue_range:leadForm.elements['revenue'].value });
-        }
-        leadDone();
+        if(hp && hp.value) return;
+
+        var url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(leadMessage());
+        if(leadWaLink) leadWaLink.href = url;
+
+        // Conversao para o GTM (sem dados pessoais).
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event:'generate_lead', form_id:'leadForm', revenue_range:field('revenue') });
+
+        leadForm.hidden = true;
+        leadSuccess.hidden = false;
+
+        // Nova aba dentro do clique (o navegador nao bloqueia); se bloquear, abre na mesma aba.
+        // ('noopener' nao vai no window.open porque faria ele devolver null sempre.)
+        var win = window.open(url, '_blank');
+        if(win){ try { win.opener = null; } catch(err){} }
+        else { window.location.href = url; }
       });
     }
 
