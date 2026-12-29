@@ -661,3 +661,85 @@ footer.site .logo-word b{ color:var(--signal); }
   .menu-btn{ display:flex; }
 }
 nav.primary a{ white-space:nowrap; }
+
+/* ======================================================================
+   Ajustes de 2026-12-29 (documento "Lucro Clinico - Ajustes no site")
+   ====================================================================== */
+
+/* [1] Corte de publico logo abaixo do titulo */
+.hero-audience{
+  display:inline-flex; align-items:center; gap:10px;
+  margin-top:18px; padding:7px 14px 7px 12px; border-radius:999px;
+  border:1px solid oklch(100% 0 0 / 22%); background:oklch(100% 0 0 / 7%);
+  font-family:var(--font-display); font-size:15px; font-weight:600; color:#fff;
+}
+.hero-audience::before{
+  content:""; width:8px; height:8px; border-radius:50%; flex:none; background:var(--signal);
+}
+@media (max-width:640px){ .hero-audience{ margin-top:14px; font-size:13.5px; } }
+
+/* [3] Linha do tempo de resultados, dentro de "Como funciona" (faixa escura) */
+.milestones{ margin-top:clamp(52px,7vw,80px); }
+.milestones-title{ font-size:clamp(22px,2.6vw,30px); font-weight:500; line-height:1.2; }
+.milestones-track{ list-style:none; padding:0;
+  position:relative; margin-top:28px;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+}
+/* trilho horizontal que liga os marcos */
+.milestones-track::before{
+  content:""; position:absolute; left:0; right:0; top:7px; height:2px;
+  background:linear-gradient(90deg, var(--brand-light), var(--signal));
+  opacity:.55;
+}
+.milestone{ position:relative; padding-top:34px; }
+.milestone::before{
+  content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%;
+  background:var(--panel-ink); border:2px solid var(--brand-light);
+}
+.milestone.is-result::before{ background:var(--signal); border-color:var(--signal); }
+.milestone-when{
+  display:block; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--brand-light);
+}
+.milestone.is-result .milestone-when{ color:var(--signal); }
+.milestone p{ margin-top:10px; font-size:17px; line-height:1.5; color:var(--ink); max-width:30ch; }
+.milestone p strong{ font-weight:600; color:#fff; }
+@media (max-width:760px){
+  .milestones-track{ grid-template-columns:1fr; gap:26px; padding-left:30px; }
+  .milestones-track::before{ left:7px; right:auto; top:8px; bottom:8px; width:2px; height:auto;
+    background:linear-gradient(180deg, var(--brand-light), var(--signal)); }
+  .milestone{ padding-top:0; }
+  .milestone::before{ left:-30px; top:2px; }
+}
+
+/* [2] Prova social: sem foto, so nome e origem */
+#depoimentos .section-head .head-sub{ max-width:60ch; }
+#depoimentos .testi-head{ margin-top:28px; }
+
+/* [7] Numeros do fundador: dois itens, o segundo em texto */
+.founder-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:560px; }
+#sobre .founder-stats strong.is-text{ font-size:clamp(18px,1.9vw,22px); line-height:1.25; }
+
+/* [6] Botao flutuante de WhatsApp */
+.wa-float{
+  position:fixed; right:clamp(14px,2.4vw,28px); bottom:clamp(14px,2.4vw,28px); z-index:60;
+  display:inline-flex; align-items:center; gap:10px;
+  height:56px; padding:0 20px 0 16px; border-radius:999px;
+  background:#1FAF55; color:#fff; text-decoration:none;
+  font-family:var(--font-display); font-size:15px; font-weight:600;
+  box-shadow:0 12px 30px -10px oklch(20% .05 150 / 55%);
+  transition:transform .3s cubic-bezier(.34,1.6,.5,1), box-shadow .2s ease, background .2s ease;
+}
+.wa-float svg{ width:26px; height:26px; flex:none; }
+.wa-float:hover, .wa-float:focus-visible{ background:#179848; transform:translateY(-3px); }
+.wa-float:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+@media (max-width:640px){
+  .wa-float{ width:56px; padding:0; justify-content:center; }
+  .wa-float span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+}
+@media (prefers-reduced-motion:reduce){ .wa-float{ transition:none; } .wa-float:hover{ transform:none; } }
+@media print{ .wa-float{ display:none; } }
+
+/* Rodape escuro: contatos legiveis */
+footer.site .footer-contact a{ color:oklch(85% .03 260); }
+footer.site .footer-contact a:hover{ color:#fff; }

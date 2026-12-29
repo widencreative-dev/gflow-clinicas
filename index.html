@@ -31,7 +31,7 @@
       <a href="#faq">Dúvidas</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero mais lucro na minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero mais lucro na minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+      <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Sessão estratégica gratuita</span><span class="btn-hover" aria-hidden="true"><span>Sessão estratégica gratuita</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu">
         <span></span>
       </button>
@@ -43,7 +43,7 @@
     <a href="#metodo">Como funciona</a>
     <a href="#sobre">Quem somos</a>
     <a href="#faq">Dúvidas</a>
-    <a class="mobile-nav-cta" href="#contact" data-form-jump>Quero mais lucro na minha clínica</a>
+    <a class="mobile-nav-cta" href="#contact" data-form-jump>Quero minha sessão estratégica gratuita</a>
   </nav>
   </div>
 </header>
@@ -60,6 +60,7 @@
             <span class="h1-line">Sua clínica fatura&nbsp;bem.</span>
             <span class="bold-part">Agora ela precisa dar&nbsp;lucro.</span>
           </h1>
+          <p class="hero-audience">Para clínicas que faturam acima de R$ 150 mil por mês.</p>
           <p class="hero-lede">A Lucro Clínico assume a rotina financeira da sua clínica e, quando você precisar, senta com você para decidir com números. Você para de adivinhar quanto sobra no fim do mês e passa a saber.</p>
           <div class="hero-ctas">
             <a class="btn btn-ghost" href="#metodo"><span class="btn-label">Ver como funciona</span><span class="btn-hover" aria-hidden="true"><span>Ver como funciona</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
@@ -72,12 +73,12 @@
           <div class="lead-form-card">
             <div class="lf-head">
               <h2 class="lf-title">Descubra quanto sua clínica realmente lucra</h2>
-              <p>Conversa de 30 minutos, sem precisar preparar nada.</p>
+              <p>Sessão estratégica gratuita, sem precisar preparar nada. Atendemos no máximo 3 clínicas novas por mês.</p>
             </div>
-            <!-- data-endpoint: webhook n8n de producao da GFlow. Os nomes dos campos
-                 (name, email, company, phone, revenue) sao os mesmos do site v2,
-                 para o workflow aceitar o lead sem ajuste. "source" identifica
-                 que o lead veio desta pagina. -->
+            <!-- data-endpoint: webhook n8n de producao da GFlow. Formulario reduzido a
+                 4 campos (name, phone, profile, revenue); email e company nao vao mais,
+                 conferir se o workflow do n8n aceita o lead sem eles. "source"
+                 identifica que o lead veio desta pagina. -->
             <form class="lead-form" id="leadForm" action="#" method="post"
                   data-endpoint="https://n8n.widencreative.com/webhook/fc1dbb2e-523c-46e2-97a5-20e3976ae2b1"
                   data-redirect="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2ZJ-9XUX0xnZsaLOWJLjMzE6iUz-YSPBt7_QBthU5EaSvK13VamRsVpIcA7kw7q-6Zlz9ZiROI">
@@ -93,19 +94,11 @@
                   <input id="lf-name" name="name" type="text" autocomplete="name" required placeholder="Seu nome completo">
                 </div>
                 <div class="lf-field">
-                  <label for="lf-email">E-mail</label>
-                  <input id="lf-email" name="email" type="email" autocomplete="email" required placeholder="voce@clinica.com.br">
+                  <label for="lf-phone">WhatsApp</label>
+                  <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 99999-9999">
                 </div>
-                <div class="lf-field">
-                  <label for="lf-company">Nome da clínica</label>
-                  <input id="lf-company" name="company" type="text" autocomplete="organization" required placeholder="Clínica Exemplo">
-                </div>
-                <div class="lf-field">
-                  <label for="lf-phone">Telefone</label>
-                  <input id="lf-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999">
-                </div>
-                <div class="lf-field">
-                  <label for="lf-profile">Qual sua função na clínica?</label>
+                <div class="lf-field lf-field-full">
+                  <label for="lf-profile">Seu cargo na clínica</label>
                   <select id="lf-profile" name="profile" required>
                     <option value="" disabled selected>Selecione</option>
                     <option value="Dono(a) ou sócio(a)">Dono(a) ou sócio(a)</option>
@@ -115,22 +108,18 @@
                     <option value="Outro">Outro</option>
                   </select>
                 </div>
-                <div class="lf-field">
-                  <label for="lf-instagram">Instagram da clínica</label>
-                  <input id="lf-instagram" name="instagram" type="text" autocomplete="off" required placeholder="@suaclinica">
-                </div>
                 <div class="lf-field lf-field-full">
                   <label for="lf-revenue">Faturamento mensal</label>
                   <select id="lf-revenue" name="revenue" required>
                     <option value="" disabled selected>Selecione uma faixa</option>
-                    <option value="Até R$ 100 mil/mês">Até R$ 100 mil por mês</option>
-                    <option value="R$ 100 mil a R$ 300 mil/mês">De R$ 100 mil a R$ 300 mil por mês</option>
+                    <option value="Até R$ 150 mil/mês">Até R$ 150 mil por mês</option>
+                    <option value="R$ 150 mil a R$ 300 mil/mês">De R$ 150 mil a R$ 300 mil por mês</option>
                     <option value="R$ 300 mil a R$ 1 milhão/mês">De R$ 300 mil a R$ 1 milhão por mês</option>
                     <option value="Acima de R$ 1 milhão/mês">Acima de R$ 1 milhão por mês</option>
                   </select>
                 </div>
               </div>
-              <button class="btn btn-primary lf-submit" type="submit"><span class="btn-label">Quero mais lucro na minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero mais lucro na minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></button>
+              <button class="btn btn-primary lf-submit" type="submit"><span class="btn-label">Quero minha sessão estratégica gratuita</span><span class="btn-hover" aria-hidden="true"><span>Quero minha sessão estratégica gratuita</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></button>
             </form>
             <div class="lf-success" id="leadFormSuccess" role="status" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -251,11 +240,29 @@
           <p>Todo mês você recebe os números. No CFO Fracionado, decidimos juntos o próximo passo.</p>
         </div>
       </div>
+
+      <!-- Resultado prometido com prazo (ajuste 3 do documento do Samuel) -->
+      <div class="milestones reveal">
+        <h3 class="milestones-title">O que você pode esperar, e quando</h3>
+        <ol class="milestones-track">
+          <li class="milestone">
+            <span class="milestone-when">Primeiros 90 dias</span>
+            <p>Lucro bruto real e margem real por procedimento identificados.</p>
+          </li>
+          <li class="milestone">
+            <span class="milestone-when">Primeiros 180 dias</span>
+            <p>Projeção de caixa funcionando.</p>
+          </li>
+          <li class="milestone is-result">
+            <span class="milestone-when">Resultado observado</span>
+            <p><strong>Aumento de 20% a 40% no lucro líquido</strong> nas clínicas que atendemos.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- 04 O QUE MUDA NA SUA CLÍNICA
-       Quando houver cases reais de clínicas, com autorização, os depoimentos entram aqui. -->
+  <!-- 04 O QUE MUDA NA SUA CLÍNICA -->
   <section id="resultados">
     <a class="section-arrow" href="#resultados" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="wrap">
@@ -272,7 +279,63 @@
     </div>
   </section>
 
-  <!-- 05 QUEM ESTÁ POR TRÁS -->
+  <!-- 05 PROVA SOCIAL (ajuste 2)
+       Avaliacoes reais do Google da GrowthFlow Partners (empresa anterior do Samuel,
+       nos EUA), traduzidas. Trocar pelo texto que o Samuel enviar, se for diferente.
+       Depoimentos de clinicas atuais: entram no inicio do trilho, no formato abaixo,
+       so com texto real e autorizado:
+        <figure class="testi-card is-clinic">
+          <blockquote>"Frase curta do cliente."</blockquote>
+          <figcaption class="testi-who"><span><strong>Nome</strong><span>Especialidade da clínica · Cidade</span></span></figcaption>
+        </figure>
+  -->
+  <section id="depoimentos">
+    <a class="section-arrow" href="#depoimentos" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>O que dizem os clientes</h2>
+        <p class="head-sub">Antes da Lucro Clínico, Samuel atendeu empresas nos Estados Unidos com a GrowthFlow Partners. Estas são avaliações reais desses clientes no Google, traduzidas.</p>
+      </div>
+
+      <div class="testi-head reveal">
+        <div class="testi-title"><a class="testi-rating" href="https://share.google/BRw43Sa09O4zFNmpF" target="_blank" rel="noopener" aria-label="Nota 5,0 de 5 em 6 avaliações no Google. Abrir o perfil no Google"><strong>5,0</strong><span class="testi-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><span>6 avaliações no Google</span></a></div>
+        <div class="testi-nav">
+          <button type="button" id="testiPrev" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+          <button type="button" id="testiNext" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="testi-track reveal" id="testiTrack" tabindex="0" aria-label="Avaliações de clientes">
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"A Pratt Ltd teve uma experiência excelente trabalhando com a GrowthFlow Partners. A equipe é profissional, competente e entende de verdade os desafios financeiros de administrar e fazer um negócio crescer."</blockquote>
+          <figcaption class="testi-who"><span><strong>Tarsis Pedroso</strong><span>Pratt Ltd · Cliente nos Estados Unidos · Google</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"Trabalhar com o Sam, da GrowthFlow, tem sido ótimo. Ele é profissional, organizado, prestativo e sempre deixa tudo fácil de entender. Recomendo muito!"</blockquote>
+          <figcaption class="testi-who"><span><strong>FC Flair Futsal</strong><span>Cliente nos Estados Unidos · Google</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"Uma abordagem muito profissional e objetiva para serviços de CFO terceirizado. Recomendo muito!"</blockquote>
+          <figcaption class="testi-who"><span><strong>Thor Haaland</strong><span>Cliente nos Estados Unidos · Google</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"Trabalho com o Sam e a GrowthFlow há anos, e eles sempre foram muito dedicados e entregam muito valor."</blockquote>
+          <figcaption class="testi-who"><span><strong>Marcos Araujo</strong><span>Cliente nos Estados Unidos · Google</span></span></figcaption>
+        </figure>
+        <figure class="testi-card">
+          <span class="testi-stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+          <blockquote>"A GrowthFlow me ajudou muito a organizar todos os meus números e a realinhar nossa visão financeira. Recomendo muito!"</blockquote>
+          <figcaption class="testi-who"><span><strong>Vital Raphael Araujo</strong><span>Cliente nos Estados Unidos · Google</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 QUEM ESTÁ POR TRÁS -->
   <section id="sobre">
     <a class="section-arrow" href="#sobre" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="wrap">
@@ -288,13 +351,12 @@
 
         <div class="about-copy">
           <h2>Samuel Viana, o CFO que conhece os dois lados da mesa.</h2>
-          <p class="about-lede">Começou no setor financeiro institucional e de private equity, com análise de investimentos, tesouraria, projeções e alocação de capital, e depois migrou para a operação de empresas, onde as decisões financeiras precisavam virar execução.</p>
-          <p>Com o tempo, a experiência se expandiu para startups, indústria, construção civil, saúde, serviços profissionais e organizações esportivas. Setores diferentes, com os mesmos desafios: caixa no crescimento, margem, disciplina financeira e decisões de investimento.</p>
-          <p>Hoje, à frente da Lucro Clínico, reúne as duas perspectivas, de investidor e de operador, para ajudar donos e gestores a entender o que está acontecendo no negócio, antecipar o que vem e decidir melhor sobre crescimento, capital e lucratividade.</p>
+          <p class="about-lede">Samuel Viana começou em bancos e fundos de investimento, onde passou 12 anos analisando empresas e cuidando do dinheiro de investidores. Depois foi CFO de uma operação com 50 pessoas no Brasil e fundou e vendeu negócios próprios.</p>
+          <p>Hoje aplica essa experiência em clínicas: olha os números como um investidor e decide como um dono. O objetivo é simples: você sabe quanto a clínica realmente lucra e decide com base nisso.</p>
 
           <div class="founder-stats">
-            <div><strong>20 anos</strong><span>Finanças e operações</span></div>
-            <div><strong>PE + gestão</strong><span>Investidor e operador</span></div>
+            <div><strong>20 anos</strong><span>em finanças</span></div>
+            <div><strong class="is-text">Clínicas, serviços e indústria</strong><span>Setores em que atuou</span></div>
           </div>
 
           <blockquote class="founder-quote">"Independentemente do setor em que você atua, no fim das contas, você está administrando um negócio. Suas chances de sucesso aumentam quando você o encara como tal."</blockquote>
@@ -303,7 +365,7 @@
     </div>
   </section>
 
-  <!-- 06 COMO COMEÇAR -->
+  <!-- 07 COMO COMEÇAR -->
   <section id="como-funciona">
     <a class="section-arrow" href="#como-funciona" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="wrap">
@@ -313,25 +375,25 @@
 
       <ol class="steps-strip is-three reveal">
         <li><span class="section-index">01</span><h3>Formulário</h3><p>Preencha o formulário (menos de 1 minuto).</p></li>
-        <li><span class="section-index">02</span><h3>Conversa</h3><p>Conversa de 30 minutos para entender sua clínica.</p></li>
+        <li><span class="section-index">02</span><h3>Sessão estratégica</h3><p>Analisamos se a sua clínica se encaixa e confirmamos a sessão estratégica gratuita.</p></li>
         <li><span class="section-index">03</span><h3>Proposta</h3><p>Você recebe a proposta do plano certo: BPO Financeiro ou CFO Fracionado.</p></li>
       </ol>
 
       <div class="steps-cta reveal">
-        <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero mais lucro na minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero mais lucro na minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
-        <p>Após a inscrição você escolhe na agenda o melhor horário para conversar com o time.</p>
+        <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero minha sessão estratégica gratuita</span><span class="btn-hover" aria-hidden="true"><span>Quero minha sessão estratégica gratuita</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+        <p>Atendemos no máximo 3 clínicas novas por mês. Quando as vagas do mês acabam, você entra na lista de espera.</p>
       </div>
     </div>
   </section>
 
-  <!-- 07 FAQ -->
+  <!-- 08 FAQ -->
   <section id="faq">
     <a class="section-arrow" href="#faq" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="wrap">
       <div class="section-head reveal">
         <div class="section-tag">
           <h2>Tire suas dúvidas antes de agendar.</h2>
-          <p class="head-sub">Não encontrou sua pergunta? Ela pode ser feita na conversa de 30 minutos com o time.</p>
+          <p class="head-sub">Não encontrou sua pergunta? Ela pode ser feita na sessão estratégica gratuita.</p>
         </div>
         <div class="faq-list">
           <details class="faq-item" open>
@@ -339,20 +401,20 @@
             <p>Não. Cuidamos da gestão financeira do dia a dia; o contador segue com a parte fiscal. Não emitimos notas e não movimentamos contas bancárias.</p>
           </details>
           <details class="faq-item">
-            <summary>Preciso ser dono da clínica?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
-            <p>Não. Atendemos donos, sócios e gestores de clínicas e estéticas, ou seja, quem toma as decisões financeiras.</p>
+            <summary>Para quem é a Lucro Clínico?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
+            <p>Para clínicas e estéticas que faturam acima de R$ 150 mil por mês. Não é preciso ser dono: atendemos donos, sócios e gestores, ou seja, quem toma as decisões financeiras.</p>
           </details>
           <details class="faq-item">
             <summary>Como começa?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
-            <p>Você preenche o formulário e escolhe um horário na agenda. Na conversa, o time entende o cenário da sua clínica.</p>
+            <p>Você preenche o formulário e reserva um horário. Antes de confirmar, analisamos se a sua clínica se encaixa. Como atendemos no máximo 3 clínicas novas por mês, quando as vagas acabam você entra na lista de espera.</p>
           </details>
           <details class="faq-item">
             <summary>Quanto tempo leva para ver os números organizados?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
-            <p>Depende do volume e da organização atual, mas desde o primeiro mês você já passa a ver os números da clínica no lugar.</p>
+            <p>Desde o primeiro mês os números começam a entrar no lugar. Nos primeiros 90 dias você conhece o lucro bruto real e a margem de cada procedimento; em até 180 dias, a projeção de caixa está funcionando.</p>
           </details>
           <details class="faq-item">
             <summary>Atendem clínicas de qualquer cidade?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
-            <p>Sim. O trabalho é feito de forma remota, com o time dedicado acompanhando a sua clínica.</p>
+            <p>Sim. O trabalho é feito de forma remota, com acompanhamento próximo da sua clínica.</p>
           </details>
           <details class="faq-item">
             <summary>Qual a diferença entre BPO Financeiro e CFO Fracionado?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
@@ -367,18 +429,18 @@
     </div>
   </section>
 
-  <!-- 08 CTA FINAL -->
+  <!-- 09 CTA FINAL -->
   <section id="comecar" class="final-section">
     <a class="section-arrow" href="#comecar" aria-label="Ir para a seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="wrap">
       <div class="terms-grid reveal">
         <h2>Faturar mais não resolve. <em>Saber quanto sobra, resolve.</em></h2>
         <div class="final-copy">
-          <p>Cada mês sem rotina financeira é margem que não volta. Fale com nosso time e coloque a rotina para rodar na sua clínica.</p>
-          <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero mais lucro na minha clínica</span><span class="btn-hover" aria-hidden="true"><span>Quero mais lucro na minha clínica</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
+          <p>Cada mês sem rotina financeira é margem que não volta. Na sessão estratégica gratuita, olhamos os números da sua clínica com você. São no máximo 3 clínicas novas por mês; quando as vagas acabam, abrimos lista de espera.</p>
+          <a class="btn btn-primary" href="#contact" data-form-jump><span class="btn-label">Quero minha sessão estratégica gratuita</span><span class="btn-hover" aria-hidden="true"><span>Quero minha sessão estratégica gratuita</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="btn-dot" aria-hidden="true"></span></a>
           <ul class="final-checks">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Inscrição em menos de 1 minuto</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conversa de 30 minutos, sem preparo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sessão estratégica gratuita, sem preparo</li>
           </ul>
         </div>
       </div>
@@ -399,6 +461,12 @@
       <a href="#sobre">Quem somos</a>
       <a href="#faq">Dúvidas</a>
     </nav>
+    <!-- TROCAR: numero de WhatsApp (formato 55 + DDD + numero, so digitos) e e-mail
+         da Lucro Clinico. O mesmo numero vai no botao flutuante, no fim da pagina. -->
+    <div class="footer-contact">
+      <a href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20sess%C3%A3o%20estrat%C3%A9gica%20gratuita%20da%20Lucro%20Cl%C3%ADnico." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.23 8.23 0 1 1 6.97 3.85Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.87 2.06 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.71c1.56.67 2.17.73 2.95.62.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.3Z"/></svg>WhatsApp</a>
+      <a href="mailto:contato@lucroclinico.com.br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contato@lucroclinico.com.br</a>
+    </div>
   </div>
   <div class="footer-bottom">
     <div class="wrap">
@@ -408,6 +476,9 @@
     </div>
   </div>
 </footer>
+
+<!-- Botao flutuante de WhatsApp, canal principal ao lado do formulario. TROCAR o numero. -->
+<a class="wa-float" href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20sess%C3%A3o%20estrat%C3%A9gica%20gratuita%20da%20Lucro%20Cl%C3%ADnico." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.23 8.23 0 1 1 6.97 3.85Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.87 2.06 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.71c1.56.67 2.17.73 2.95.62.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.3Z"/></svg><span>Falar no WhatsApp</span></a>
 
 <script src="assets/lenis.min.js" defer></script>
 <script src="assets/app.js" defer></script>
