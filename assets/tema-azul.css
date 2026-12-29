@@ -723,19 +723,18 @@ nav.primary a{ white-space:nowrap; }
 /* [6] Botao flutuante de WhatsApp */
 .wa-float{
   position:fixed; right:clamp(14px,2.4vw,28px); bottom:clamp(14px,2.4vw,28px); z-index:60;
-  display:inline-flex; align-items:center; gap:10px;
-  height:56px; padding:0 20px 0 16px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:60px; height:60px; border-radius:50%;
   background:#1FAF55; color:#fff; text-decoration:none;
-  font-family:var(--font-display); font-size:15px; font-weight:600;
   box-shadow:0 12px 30px -10px oklch(20% .05 150 / 55%);
   transition:transform .3s cubic-bezier(.34,1.6,.5,1), box-shadow .2s ease, background .2s ease;
 }
-.wa-float svg{ width:26px; height:26px; flex:none; }
+.wa-float svg{ width:32px; height:32px; flex:none; }
 .wa-float:hover, .wa-float:focus-visible{ background:#179848; transform:translateY(-3px); }
 .wa-float:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
 @media (max-width:640px){
-  .wa-float{ width:56px; padding:0; justify-content:center; }
-  .wa-float span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .wa-float{ width:56px; height:56px; }
+  .wa-float svg{ width:30px; height:30px; }
 }
 @media (prefers-reduced-motion:reduce){ .wa-float{ transition:none; } .wa-float:hover{ transform:none; } }
 @media print{ .wa-float{ display:none; } }
